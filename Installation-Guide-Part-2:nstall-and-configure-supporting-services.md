@@ -101,3 +101,12 @@ add the following:
 ```
     sudo service openvpn restart
 ```
+
+## 8. install iptables-persistent:
+
+```
+sudo apt-get install -y iptables-persistent
+```
+
+While the installation is being done, the program will ask you to save the current iptables rules (ipV4 and ipV6). You should acknowledge both prompts and the iptables rules will be saved and re-loaded at boot time.
+
