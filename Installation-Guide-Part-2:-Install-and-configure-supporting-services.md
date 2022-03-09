@@ -268,5 +268,3 @@ www-data ALL=(root) NOPASSWD: /sbin/iptables
 www-data ALL=(root) NOPASSWD: /sbin/iptables-save
 www-data ALL=(root) NOPASSWD: /bin/su
 ```
-
-[Proceed to Part 3: Install web server, application server, and web page files](https://github.com/mr-canoehead/vpn_client_gateway/wiki/Installation-Guide-Part-3:-Install-web-server,-application-server,-and-web-page-files)
