@@ -64,27 +64,33 @@ resolv-file=/etc/dnsmasq-resolv.conf
 
 add the following:
 
-client
-dev tun
-remote ukm1-ovpn.purevpn.net 53
-proto udp
-nobind
-persist-key
-persist-tun
-tls-auth Wdc.key 1
-ca ca.crt
-cipher AES-256-CBC
-comp-lzo
-verb 1
-mute 20
-float
-route-method exe
-route-delay 2
-auth-user-pass auth.txt
-auth-retry interact
-explicit-exit-notify 2
-ifconfig-nowarn
-auth-nocache
+```
+    client
+    dev tun0
+    proto udp
+    remote us-siliconvalley.privacy.network 1198
+    resolv-retry infinite
+    keepalive 10 60
+    nobind
+    persist-key
+    redirect-gateway
+    cipher aes-128-cbc
+    auth sha1
+    tls-client
+    remote-cert-tls server
+    auth-user-pass auth.txt
+    auth-retry nointeract
+    pull-filter ignore "auth-token"
+    comp-lzo
+    verb 1
+    reneg-sec 0
+    crl-verify crl.rsa.2048.pem
+    ca ca.rsa.2048.crt
+    management 0.0.0.0 7505
+    script-security 2
+    up "/etc/openvpn/client/change_dns.sh up"
+    down "/etc/openvpn/client/change_dns.sh down"
+```
 
 ```
     sudo chown   www-data:www-data /etc/openvpn/server.conf
